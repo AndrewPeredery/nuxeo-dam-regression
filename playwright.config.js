@@ -1,6 +1,7 @@
 const { defineConfig } = require('@playwright/test');
 
 module.exports = defineConfig({
+  globalSetup: './fixtures/global-setup.js',
   testDir: './api',
   workers: 1,
   timeout: 30000,
