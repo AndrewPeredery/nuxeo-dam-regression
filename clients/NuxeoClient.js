@@ -80,6 +80,42 @@ class NuxeoClient {
     return this.request.get(`${this.basePath}/path${path}`);
   }
 
+  async moveDocument(uid, targetPath) {
+    return this.request.post(
+      '/nuxeo/site/automation/Document.Move',
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        data: JSON.stringify({
+          input: `doc:${uid}`,
+          params: {
+            target: targetPath
+          }
+        })
+      }
+    );
+  }
+
+    async copyDocument(uid, targetPath) {
+    return this.request.post(
+      '/nuxeo/site/automation/Document.Copy',
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        data: JSON.stringify({
+          input: `doc:${uid}`,
+          params: {
+            target: targetPath
+          }
+        })
+      }
+    );
+  }
+
   async getById(uid, options = {}) {
     return this.request.get(`${this.basePath}/id/${uid}`, options);
   }
