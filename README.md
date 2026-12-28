@@ -155,6 +155,12 @@ The framework demonstrates automated validation of common enterprise DAM workflo
 - Access control and administrative security
 - Regression execution reliability
 
+## Continuous integration
+
+GitHub Actions validates dependency installation, JavaScript syntax and Playwright test discovery on pushes and pull requests.
+
+Live Nuxeo API regression execution is currently performed locally.
+
 ## Current limitations
 
 Live API regression testing is implemented and verified locally.
