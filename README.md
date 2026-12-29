@@ -161,6 +161,26 @@ GitHub Actions validates dependency installation, JavaScript syntax and Playwrig
 
 Live Nuxeo API regression execution is currently performed locally.
 
+## Offline contract testing
+
+Verified December 29, 2026: 10/10 tests passed.
+
+The offline suite validates API client request routes,
+payloads, binary uploads, search, user management,
+versioning, permissions, asset movement and duplication.
+
+These tests use mocked request contexts and do not require
+a running Nuxeo server or credentials.
+
+Run locally:
+
+```bash
+node --test offline/nuxeo-client.test.js
+```
+
+GitHub Actions executes the offline contract suite
+automatically.
+
 ## Current limitations
 
 Live API regression testing is implemented and verified locally.

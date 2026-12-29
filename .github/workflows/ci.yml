@@ -31,3 +31,6 @@ jobs:
 
       - name: Verify Playwright test discovery
         run: npx playwright test --list --reporter=list
+
+      - name: Run offline API client contract tests
+        run: node --test offline/nuxeo-client.test.js
